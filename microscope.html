@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Parts of a Microscope | أجزاء المجهر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1E6FD9;
+  --light: #4f9bff;
+  --gold: #f2a93b;
+  --gold-soft: #fde68a;
+  --muted: #9aa5b1;
+  --bg: #0e141b;
+  --card: #141a21;
+  --line: #262e36;
+  --text: #f4f7fa;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", "Cairo", sans-serif;
+  font-size: 20px;
+  line-height: 1.72;
+  overflow-x: hidden;
+}
+.ar { font-family: "Cairo", sans-serif; direction: rtl; text-align: right; }
+
+mark {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--gold) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-weight: 800;
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  background-color: #0e141b;
+  color: #fff;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 480px;
+  padding: 68px 56px;
+  border-bottom: 1px solid var(--line);
+}
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://lum-micro-hero-20261220.surge.sh/hero.jpg") left center / cover no-repeat;
+  z-index: 0;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(8,14,22,.97) 0%, rgba(8,14,22,.93) 40%, rgba(8,14,22,.68) 62%, rgba(8,14,22,.22) 88%);
+  z-index: 1;
+}
+header > * { position: relative; z-index: 2; max-width: 680px; width: 100%; margin: 0; }
+header h1 {
+  margin: 6px 0 0;
+  font-size: 3.55rem;
+  font-weight: 900;
+  line-height: 1.18;
+  direction: ltr;
+  text-align: right;
+}
+.ar-title {
+  font-family: "Cairo", sans-serif;
+  font-size: 1.65rem;
+  color: var(--light);
+  font-weight: 800;
+  margin-top: 6px;
+}
+header p { color: #cfdbe8; margin: 12px 0 0; font-size: 1.16rem; }
+.back {
+  display: inline-block;
+  margin-top: 24px;
+  color: #fff;
+  text-decoration: none;
+  background: var(--green);
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.wrap { width: min(1180px, calc(100% - 32px)); margin: auto; padding: 14px 0 26px; }
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+h2 { color: #fff; margin: 0 0 6px; font-size: 1.62rem; }
+.sub { color: var(--muted); margin: 0 0 16px; font-size: 1.1rem; }
+
+.diagram {
+  width: 100%;
+  max-height: 580px;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b1016;
+}
+.diagram-fallback {
+  padding: 24px;
+  border-radius: 12px;
+  background: #101720;
+  border: 1px dashed var(--light);
+  color: var(--light);
+  text-align: center;
+  font-weight: 700;
+  display: none;
+}
+.diagram-credit { margin-top: 10px; font-size: 0.98rem; color: var(--muted); }
+.diagram-credit a { color: var(--gold-soft); }
+
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.part {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 14px;
+  padding: 20px 16px 16px;
+  background: #10161d;
+  position: relative;
+}
+.num {
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  box-shadow: 0 0 0 3px var(--card);
+}
+.part h3 { margin: 2px 0 4px; color: #fff; font-size: 1.2rem; }
+.part p { margin: 0; font-size: 1.06rem; color: #c6ced7; }
+.part h4 { margin: 0; color: var(--light); font-size: 1.15rem; }
+.divider { border: 0; border-top: 1px dashed var(--line); margin: 12px 0; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.card {
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--c);
+  border-radius: 14px;
+  padding: 20px;
+  background: #10161d;
+}
+.mag { font-size: 2.25rem; font-weight: 900; color: var(--c); }
+.card h3 { margin: 4px 0 3px; font-size: 1.2rem; color: #fff; }
+.card p { margin: 0 0 6px; font-size: 1.06rem; color: #c6ced7; }
+
+.formula {
+  background: #101720;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  text-align: center;
+  color: #fff;
+  font-size: 1.14rem;
+}
+.tip {
+  background: #fbeec2;
+  border-right: 4px solid #eab308;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  font-size: 1.08rem;
+  color: #1f2937;
+}
+.tip b { color: #92400e; }
+
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.step {
+  background: #10161d;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.step .s {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.step h3 { margin: 0; font-size: 1.12rem; color: #fff; }
+.step p { margin: 4px 0 0; font-size: 1rem; color: #c6ced7; }
+.step .ar-line { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; color: var(--gold-soft); font-size: 1.02rem; }
+
+.short-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.screen {
+  width: 400px;
+  min-height: 410px;
+  border-radius: 20px;
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(circle at top, #1f3349, #0b1016 75%);
+  border: 1px solid var(--light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.scene-top { display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--gold); font-weight: 800; }
+.scene-badge { display: inline-block; background: var(--gold); color: #0e141b; border-radius: 8px; padding: 4px 14px; font-weight: 900; font-size: 1.06rem; }
+.scene-icon { font-size: 62px; line-height: 1.2; }
+.scene-en { font-size: 1.18rem; font-weight: 700; min-height: 64px; display: grid; place-items: center; }
+.scene-ar { font-size: 1.18rem; font-weight: 700; min-height: 62px; display: grid; place-items: center; color: var(--gold-soft); font-family: "Cairo", sans-serif; }
+.bar { height: 7px; background: #2c3540; border-radius: 10px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .4s; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+button, .btn2 {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1.06rem;
+  font-family: inherit;
+  text-decoration: none;
+  background: var(--green);
+  color: #fff;
+}
+.btn2 { background: #1d2733; color: var(--gold-soft); border: 1px solid var(--line); }
+
+footer { text-align: center; color: var(--muted); padding: 14px 15px 30px; font-size: 1.02rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ar-title">Lotus University in Minia · Applied Health Sciences Technology</div>
+  <h1>Parts of a Microscope</h1>
+  <div class="ar-title">أجزاء المجهر المركب</div>
+  <p>Compound Light Microscope — Reference Diagram / المجهر الضوئي المركب — رسم توضيحي</p>
+  <a class="back" href="index.html">← رجوع للأجهزة / Back to devices</a>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>Diagram / الرسم التوضيحي</h2>
+    <p class="sub">الأرقام من 1 إلى 12 تطابق الأجزاء بالأسفل. يُجرّب أولًا ملف <code>images/microscope-parts.jpg</code> ثم صورة احتياطية من Wikimedia Commons إذا لم يُرفع الملف المحلي.</p>
+    <img class="diagram" id="diagramImg" src="images/microscope-parts.jpg" alt="Parts of a compound light microscope">
+    <div class="diagram-fallback" id="diagramFallback">
+      لم يتم العثور على <code>images/microscope-parts.jpg</code> محليًا — جارٍ محاولة جلب صورة توضيحية من Wikimedia Commons...
+    </div>
+    <div class="diagram-credit" id="diagramCredit">المصدر المحلي: images/microscope-parts.jpg</div>
+  </section>
+
+  <section>
+    <h2>Parts &amp; Functions / الأجزاء ووظائفها</h2>
+    <div class="parts" id="parts"></div>
+  </section>
+
+  <section>
+    <h2>Magnification / التكبير</h2>
+    <div class="grid3" id="ladder"></div>
+    <div class="formula">
+      <b>Total Magnification = Eyepiece (10×) × Objective</b><br>
+      <span class="ar">التكبير الكلي = تكبير العدسة العينية (10×) × تكبير العدسة الشيئية</span><br>
+      مثال / Example: 10× × 40× = <b>400×</b>
+    </div>
+    <div class="tip">
+      <b>TIP:</b> Always start at 4×, then 10×, then 40×. Use coarse focus with low power and fine focus with high power.<br>
+      <span class="ar"><b>نصيحة:</b> ابدأ دائمًا بـ 4× ثم 10× ثم 40×. استخدم الضبط الخشن مع القوة الصغيرة، والضبط الدقيق مع القوة الكبيرة.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Path of Light / مسار الضوء</h2>
+    <div class="path">
+      <div class="step"><span class="s">1</span><h3>Illuminator</h3><p>Light is produced and directed upward.</p><div class="ar-line ar">مصدر الإضاءة: يولّد الضوء ويوجهه لأعلى.</div></div>
+      <div class="step"><span class="s">2</span><h3>Diaphragm</h3><p>Controls the amount of light.</p><div class="ar-line ar">الحجاب: يتحكم في كمية الضوء.</div></div>
+      <div class="step"><span class="s">3</span><h3>Slide / Specimen</h3><p>Light passes through the specimen.</p><div class="ar-line ar">الشريحة: الضوء يمر خلال العينة.</div></div>
+      <div class="step"><span class="s">4</span><h3>Objective Lens</h3><p>Magnifies and forms the image.</p><div class="ar-line ar">العدسة الشيئية: تكبّر الصورة وتكوّنها.</div></div>
+      <div class="step"><span class="s">5</span><h3>Eyepiece</h3><p>Magnifies the image again for your eyes.</p><div class="ar-line ar">العدسة العينية: تكبّر الصورة مرة أخرى لعينك.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎬 Microscope Short / شورت المجهر</h2>
+    <div class="short-wrap">
+      <div class="screen">
+        <div class="scene-top"><span>MICROSCOPE SHORT</span><span id="counter">جاهز / Ready</span></div>
+        <div><span class="scene-badge" id="badge">—</span></div>
+        <div class="scene-icon" id="icon">🔬</div>
+        <div class="scene-en" id="sceneEn">Press Play to start.</div>
+        <div class="scene-ar" id="sceneAr">اضغط تشغيل لبدء الشورت.</div>
+        <div class="bar"><span id="bar"></span></div>
+      </div>
+      <div class="controls">
+        <button id="playBtn">▶ تشغيل / Play</button>
+        <a class="btn2" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=microscope+parts+and+functions+shorts">🔎 YouTube Shorts</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚠️ Safety / السلامة</h2>
+    <p>Carry the microscope with one hand on the arm and the other under the base. Never carry it by the stage.</p>
+    <p class="ar">امسك المجهر بيد على الذراع واليد الثانية تحت القاعدة، ولا تحمله من المنضدة أبدًا.</p>
+  </section>
+</div>
+
+<footer>© Lotus University in Minia · Applied Health Sciences Technology — Microscope Guide</footer>
+
+<script>
+const diagramImg = document.getElementById("diagramImg");
+const diagramFallback = document.getElementById("diagramFallback");
+const diagramCredit = document.getElementById("diagramCredit");
+let triedFallbackApi = false;
+
+diagramImg.addEventListener("error", async () => {
+  diagramFallback.style.display = "block";
+  if (triedFallbackApi) {
+    diagramCredit.textContent = "ارفع صورة الميكروسكوب داخل مجلد images/microscope-parts.jpg لعرض الرسم المحلي.";
+    return;
+  }
+  triedFallbackApi = true;
+  try {
+    const params = new URLSearchParams({
+      action: "query", generator: "search", gsrsearch: "compound microscope labeled parts diagram",
+      gsrnamespace: "6", gsrlimit: "5", prop: "imageinfo", iiprop: "url|extmetadata",
+      iiurlwidth: "1100", format: "json", origin: "*"
+    });
+    const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+    const data = await res.json();
+    const pages = Object.values(data.query?.pages || {});
+    const page = pages.find(p => p.imageinfo?.[0]?.thumburl);
+    if (page) {
+      const info = page.imageinfo[0];
+      diagramImg.onload = () => {
+        diagramImg.style.display = "block";
+        diagramFallback.style.display = "none";
+        diagramCredit.innerHTML = `صورة احتياطية من Wikimedia Commons: <a href="${info.descriptionurl}" target="_blank" rel="noopener">${page.title.replace(/^File:/, "")}</a>`;
+      };
+      diagramImg.src = info.thumburl;
+    }
+  } catch {
+    diagramCredit.textContent = "تعذر الجلب التلقائي؛ ارفع images/microscope-parts.jpg داخل المستودع.";
+  }
+});
+
+const parts = [
+  {n:1, en:"Eyepiece / Ocular Lens", enD:"The lens you look through. Usually magnifies 10×.", ar:"عدسة العين (Eyepiece)", arD:"العدسة التي تنظر منها، وغالبًا تكبيرها 10×."},
+  {n:2, en:"Body Tube", enD:"Holds the eyepiece and aligns it with the objective lenses.", ar:"الأنبوب الرئيسي (Body Tube)", arD:"يحمل عدسة العين ويحافظ على محاذاتها مع العدسات الشيئية."},
+  {n:3, en:"Revolving Nosepiece", enD:"Rotates to switch between objective lenses.", ar:"القرص الدوّار (Revolving Nosepiece)", arD:"يلف للتبديل بين العدسات الشيئية."},
+  {n:4, en:"Objective Lenses (4×, 10×, 40×)", enD:"The main lenses that magnify the specimen at different powers.", ar:"العدسات الشيئية (Objective Lenses)", arD:"العدسات الأساسية التي تكبّر العينة بقوى مختلفة: 4× و10× و40×."},
+  {n:5, en:"Stage", enD:"Flat platform that supports the slide.", ar:"المنضدة (Stage)", arD:"سطح مسطح يحمل الشريحة."},
+  {n:6, en:"Stage Clips", enD:"Hold the slide securely in place on the stage.", ar:"مشابك المنضدة (Stage Clips)", arD:"تثبّت الشريحة بإحكام على المنضدة."},
+  {n:7, en:"Arm", enD:"Supports the upper parts; used for carrying the microscope.", ar:"الذراع (Arm)", arD:"يحمل الأجزاء العلوية، ويُمسك منه المجهر وقت النقل."},
+  {n:8, en:"Coarse Focus Knob", enD:"Moves the stage or body quickly for rough focusing.", ar:"ضبط التركيز الخشن (Coarse Focus)", arD:"يحرك المنضدة أو الأنبوب بسرعة للتركيز المبدئي."},
+  {n:9, en:"Fine Focus Knob", enD:"Small adjustments for a sharp, detailed image.", ar:"ضبط التركيز الدقيق (Fine Focus)", arD:"تعديلات دقيقة للحصول على صورة واضحة ومفصلة."},
+  {n:10, en:"Diaphragm / Aperture", enD:"Controls how much light passes through the specimen.", ar:"الحجاب الضوئي (Diaphragm)", arD:"يتحكم في كمية الضوء المار خلال العينة."},
+  {n:11, en:"Illuminator / Light Source", enD:"Provides the light used to view the specimen.", ar:"مصدر الإضاءة (Illuminator)", arD:"يوفر الضوء اللازم لرؤية العينة."},
+  {n:12, en:"Base", enD:"Heavy bottom support that stabilizes the microscope.", ar:"القاعدة (Base)", arD:"دعامة سفلية ثقيلة تثبّت المجهر."}
+];
+
+const ladder = [
+  {mag:"4×", en:"Scanning", enD:"Lowest power, widest field of view.", ar:"المسح", arD:"أقل قوة وأوسع مجال رؤية.", c:"#dc2626"},
+  {mag:"10×", en:"Low Power", enD:"More detail, medium field.", ar:"القوة الصغيرة", arD:"تفاصيل أكثر ومجال متوسط.", c:"#ca8a04"},
+  {mag:"40×", en:"High Power", enD:"Highest detail, narrow field.", ar:"القوة الكبيرة", arD:"أعلى تفاصيل ومجال ضيق.", c:"#2563eb"}
+];
+
+const scenes = [
+  {badge:"INTRO", en:"Parts of a Compound Light Microscope", ar:"أجزاء المجهر الضوئي المركب", icon:"🔬"},
+  {badge:"1", en:"Eyepiece: 10×", ar:"عدسة العين: 10×", icon:"👁️"},
+  {badge:"4", en:"Objective Lenses: 4×, 10×, 40×", ar:"العدسات الشيئية: 4× و10× و40×", icon:"🔭"},
+  {badge:"ZOOM", en:"Total = 10× × 40× = 400×", ar:"التكبير الكلي: 10× × 40× = 400×", icon:"🔍"},
+  {badge:"SAFETY", en:"Carry by arm and base.", ar:"امسك المجهر من الذراع والقاعدة.", icon:"⚠️"}
+];
+
+document.getElementById("parts").innerHTML = parts.map(p => `
+  <div class="part">
+    <span class="num">${p.n}</span><h3>${p.en}</h3><p>${p.enD}</p>
+    <hr class="divider"><h4 class="ar">${p.ar}</h4><p class="ar">${p.arD}</p>
+  </div>`).join("");
+
+document.getElementById("ladder").innerHTML = ladder.map(l => `
+  <div class="card" style="--c:${l.c}">
+    <div class="mag">${l.mag}</div><h3>${l.en}</h3><p>${l.enD}</p>
+    <hr class="divider"><h3 class="ar">${l.ar}</h3><p class="ar">${l.arD}</p>
+  </div>`).join("");
+
+const btn = document.getElementById("playBtn");
+const sceneEn = document.getElementById("sceneEn");
+const sceneAr = document.getElementById("sceneAr");
+const icon = document.getElementById("icon");
+const badge = document.getElementById("badge");
+const counter = document.getElementById("counter");
+const bar = document.getElementById("bar");
+let timer = null, idx = 0;
+
+function showScene(i) {
+  const s = scenes[i];
+  icon.textContent = s.icon;
+  badge.textContent = s.badge;
+  sceneEn.textContent = s.en;
+  sceneAr.textContent = s.ar;
+  counter.textContent = `${i + 1} / ${scenes.length}`;
+  bar.style.width = ((i + 1) / scenes.length * 100) + "%";
+}
+
+btn.addEventListener("click", () => {
+  if (timer) { clearInterval(timer); timer = null; btn.textContent = "▶ استئناف / Resume"; return; }
+  if (idx >= scenes.length) idx = 0;
+  btn.textContent = "⏸ إيقاف / Pause";
+  showScene(idx++);
+  timer = setInterval(() => {
+    if (idx >= scenes.length) { clearInterval(timer); timer = null; btn.textContent = "↻ إعادة / Replay"; return; }
+    showScene(idx++);
+  }, 3600);
+});
+</script>
+</body>
+</html>
